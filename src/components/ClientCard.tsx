@@ -65,23 +65,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({ client, onClick }) => {
 
   // Dynamic card styling based on performance
   const getCardStyle = () => {
-    if (isExceptional) {
-      return 'bg-card border border-emerald-500 shadow-lg shadow-emerald-500/10';
-    }
-    if (isHighGrowth) {
-      return 'bg-card border border-blue-500 shadow-sm shadow-blue-500/10';
-    }
-    if (isCritical) {
-      return 'bg-card border border-red-500 shadow-sm shadow-red-500/10';
-    }
-    if (isAtRisk) {
-      return 'bg-card border border-amber-500 shadow-sm shadow-amber-500/10';
-    }
-    // Healthy/Stable with subtle slate color
-    if (client.growth_rate >= 5) {
-      return 'bg-card border border-slate-400 shadow-sm shadow-slate-400/10';
-    }
-    return 'bg-card border border-slate-300 shadow-sm';
+    return 'bg-white/60 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 shadow-sm';
   };
 
   const getPerformanceBadge = () => {

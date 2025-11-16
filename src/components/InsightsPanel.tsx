@@ -49,14 +49,17 @@ export const InsightsPanel: React.FC<InsightsPanelProps> = ({ insights, loading 
 
   if (loading) {
     return (
-      <div className="bg-card rounded-xl shadow-sm border border-border p-6">
-        <h3 className="text-lg font-bold text-card-foreground mb-4">AI Insights & Alerts</h3>
-        <div className="space-y-4">
+      <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-4">
+        <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+          <Lightbulb className="w-4 h-4" />
+          AI Insights & Alerts
+        </h3>
+        <div className="space-y-2">
           {[1, 2, 3].map((i) => (
             <div key={i} className="animate-pulse">
-              <div className="h-4 bg-muted rounded w-3/4 mb-2"></div>
-              <div className="h-3 bg-muted rounded w-full mb-1"></div>
-              <div className="h-3 bg-muted rounded w-5/6"></div>
+              <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-3/4 mb-2"></div>
+              <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded w-full mb-1"></div>
+              <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded w-5/6"></div>
             </div>
           ))}
         </div>
@@ -65,40 +68,34 @@ export const InsightsPanel: React.FC<InsightsPanelProps> = ({ insights, loading 
   }
 
   return (
-    <div className="bg-card rounded-xl shadow-sm border border-border p-6">
-      <h3 className="text-lg font-bold text-card-foreground mb-4 flex items-center gap-2">
-        <Lightbulb className="w-5 h-5 text-foreground" />
+    <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-4">
+      <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+        <Lightbulb className="w-4 h-4" />
         AI Insights & Alerts
       </h3>
 
       {insights.length === 0 ? (
-        <div className="text-center py-8 text-muted-foreground">
-          <Lightbulb className="w-12 h-12 mx-auto mb-2 text-muted-foreground opacity-50" />
-          <p>No insights available at the moment.</p>
+        <div className="text-center py-4 text-slate-500 dark:text-slate-400">
+          <p className="text-xs">No insights available</p>
         </div>
       ) : (
-        <div className="space-y-3">
-          {insights.map((insight, index) => (
+        <div className="space-y-2 max-h-48 overflow-y-auto">
+          {insights.slice(0, 3).map((insight, index) => (
             <div
               key={index}
-              className={`border rounded-lg p-4 ${getInsightColor(insight.severity)}`}
+              className={`border-l-2 rounded px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900/50 ${
+                insight.severity === 'critical' ? 'border-l-red-500' :
+                insight.severity === 'warning' ? 'border-l-amber-500' :
+                'border-l-emerald-500'
+              }`}
             >
-              <div className="flex items-start gap-3">
-                <div className={`flex-shrink-0 ${getIconColor(insight.severity)}`}>
+              <div className="flex items-start gap-2">
+                <div className={`flex-shrink-0 mt-0.5 ${getIconColor(insight.severity)}`}>
                   {getInsightIcon(insight.severity)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between mb-1">
-                    <h4 className="text-sm font-bold">{insight.title}</h4>
-                    <span className="text-xs font-medium px-2 py-1 rounded bg-background border border-border">
-                      {insight.client}
-                    </span>
-                  </div>
-                  <p className="text-sm mb-2 opacity-90">{insight.message}</p>
-                  <div className="flex items-start gap-2 mt-2 pt-2 border-t border-current border-opacity-10">
-                    <Lightbulb className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    <p className="text-xs font-medium">{insight.recommendation}</p>
-                  </div>
+                  <p className="font-semibold text-slate-900 dark:text-white">{insight.title}</p>
+                  <p className="text-slate-600 dark:text-slate-400 mt-0.5">{insight.message}</p>
                 </div>
               </div>
             </div>

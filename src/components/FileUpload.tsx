@@ -57,7 +57,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload, isLoading 
           ) : (
             <>
               <Upload className="w-5 h-5" />
-              <span>Upload Excel</span>
+              <span>Upload here</span>
             </>
           )}
         </label>

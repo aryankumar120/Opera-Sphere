@@ -1,4 +1,4 @@
-# RevOps Command Center
+# Opera Sphere
 
 Portfolio dashboard for monitoring SaaS companies with AI insights.
 
